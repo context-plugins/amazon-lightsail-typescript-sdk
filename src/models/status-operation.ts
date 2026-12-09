@@ -1,0 +1,14 @@
+import * as s from "../core/validation/index.js";
+import type { EnumSchema } from "../core/validation/schema.js";
+
+/** The status of the operation. */
+export const StatusOperation = {
+  NotStarted: "NotStarted",
+  Started: "Started",
+  Failed: "Failed",
+  Completed: "Completed",
+  Succeeded: "Succeeded",
+} as const;
+export type StatusOperation = (typeof StatusOperation)[keyof typeof StatusOperation] | (string & {});
+
+export const statusOperationSchema: EnumSchema<StatusOperation> = s.enumOf<StatusOperation>(StatusOperation);
